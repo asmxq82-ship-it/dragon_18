@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>Dragon — حسابك الخاص</title>
+<style>
+:root{--blue:#4665e8;--ink:#1b2540;--muted:#7e899e;--line:#e8ecf3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#f5f7ff,#fff 55%,#eef2ff);font-family:Tahoma,Arial;color:var(--ink)}
+.shell{width:min(100%,1000px);min-height:650px;background:white;border:1px solid #edf0f6;border-radius:26px;box-shadow:0 24px 80px #23375d12;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.panel{padding:48px 54px;display:flex;flex-direction:column;justify-content:center}.brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(145deg,#6b86ff,#3554d8);display:grid;place-items:center;color:white;font-weight:900;font-size:23px;box-shadow:0 8px 20px #4665e833}.brand b{font-size:20px}.brand small{display:block;color:#9aa3b3;font-size:11px;margin-top:4px}
+h1{font-size:28px;margin:0 0 9px}.desc{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 25px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f3f5fa;padding:5px;border-radius:11px;margin-bottom:21px}.tab{border:0;background:none;padding:11px;border-radius:8px;color:#7e899d;font-weight:bold;cursor:pointer}.tab.active{background:white;color:var(--blue);box-shadow:0 2px 8px #17203312}.field{margin-bottom:15px}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}.field input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 13px;font:14px Tahoma;outline:none}.field input:focus{border-color:#8ba0ff;box-shadow:0 0 0 3px #4665e814}.hint{font-size:11px;color:#8c97aa;margin-top:7px;direction:ltr;text-align:left}.pass{position:relative}.pass button{position:absolute;left:11px;top:13px;border:0;background:none;color:var(--blue);cursor:pointer}.main{width:100%;height:49px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 8px 18px #4665e82e}.main:hover{background:#3452d2}.main:disabled{opacity:.65;cursor:wait}.msg{display:none;padding:11px 13px;border-radius:9px;font-size:12px;line-height:1.8;margin-bottom:13px}.msg.show{display:block}.error{background:#fff1f1;color:#c13e3e}.success{background:#edfaf3;color:#157a50}.foot{text-align:center;color:#929bad;font-size:12px;margin-top:20px}.foot button{border:0;background:none;color:var(--blue);font-weight:bold;cursor:pointer;font:inherit}.terms{text-align:center;color:#a6adba;font-size:10px;line-height:1.8;margin-top:17px}.visual{padding:50px;background:radial-gradient(circle at 72% 18%,#a6b7ff66,transparent 34%),linear-gradient(145deg,#eef2ff,#fafbff 60%,#eaf0ff);display:flex;flex-direction:column;justify-content:space-between}.pill{align-self:flex-start;background:#ffffffc9;border:1px solid white;border-radius:30px;padding:8px 13px;color:#5369b7;font-size:11px}.visual h2{font-size:34px;line-height:1.5;color:#2a3b68;margin:26px 0 10px}.visual p{font-size:14px;color:#74819e;line-height:2;max-width:330px}.card{background:#ffffffd9;border:1px solid white;border-radius:18px;padding:20px;box-shadow:0 20px 45px #304a9614}.card b{font-size:14px}.line{height:8px;background:#edf0f8;border-radius:9px;margin-top:13px}.line.short{width:60%}.features{display:flex;gap:10px;margin-top:18px}.features div{flex:1;background:#f3f6ff;border-radius:10px;padding:12px}.features strong{display:block;color:var(--blue)}.features small{font-size:10px;color:#8d98ad}.copy{font-size:10px;color:#929db3}
+.dashboard{display:none}.account{background:#f7f9ff;border:1px solid #edf0f7;border-radius:13px;padding:16px;margin:5px 0 18px}.account .mail{direction:ltr;text-align:left;font-weight:bold;color:#3f5fd9;word-break:break-all;margin:8px 0}.account small{color:#8b95a8}.logout{width:100%;height:45px;border:1px solid #e4e9f2;border-radius:10px;background:white;color:#4e5c78;font-weight:bold;cursor:pointer}
+@media(max-width:740px){.shell{grid-template-columns:1fr;min-height:0}.visual{display:none}.panel{padding:30px 23px}h1{font-size:25px}}
+</style></head>
+<body><main class="shell">
+<section class="panel">
+<div class="brand"><div class="logo">D</div><div><b>Dragon</b><small>حسابك الخاص، بهويتك</small></div></div>
+<div id="authView">
+<h1 id="heading">مرحباً بك في Dragon</h1><p class="desc" id="desc">أنشئ حسابك الخاص وسجّل دخولك بأمان.</p>
+<div class="tabs"><button class="tab active" id="loginTab" type="button">تسجيل الدخول</button><button class="tab" id="signupTab" type="button">إنشاء حساب</button></div>
+<div class="msg" id="msg" role="status"></div>
+<form id="form" autocomplete="on">
+<div class="field" id="usernameField" hidden><label for="username">اسم الحساب</label><input id="username" placeholder="مثلاً hsen123" minlength="3" maxlength="24" autocomplete="username"><div class="hint" id="generated">hsen123@protection.hedgehog</div></div>
+<div class="field" id="emailField"><label for="loginEmail">البريد الخاص / اسم الدخول</label><input id="loginEmail" placeholder="hsen123@protection.hedgehog" autocomplete="username" dir="ltr"></div>
+<div class="field"><label for="password">كلمة المرور</label><div class="pass"><input id="password" type="password" placeholder="10 أحرف على الأقل" autocomplete="current-password"><button type="button" id="eye">إظهار</button></div><div class="hint" id="passwordHint">استخدم كلمة مرور قوية لا تستعملها في مواقع أخرى.</div></div>
+<div class="field" id="confirmField" hidden><label for="confirm">تأكيد كلمة المرور</label><input id="confirm" type="password" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password"></div>
+<button class="main" id="submit" type="submit">دخول إلى حسابي</button></form>
+<div class="foot" id="switchText">ليس لديك حساب؟ <button id="switch" type="button">أنشئ حساباً جديداً</button></div>
+<div class="terms">Dragon لا يطلب منك كلمة مرور بريدك الخارجي. عنوان protection.hedgehog هو معرّف دخول داخلي وليس صندوق بريد لاستقبال الرسائل.</div>
+</div>
+<div class="dashboard" id="dashboard">
+<h1>أهلاً بك 👋</h1><p class="desc">تم تسجيل دخولك. جلستك محفوظة على هذا المتصفح.</p>
+<div class="account"><small>اسم حسابك</small><div id="dashName"></div><small>عنوان الدخول الخاص بك</small><div class="mail" id="dashEmail"></div><small>يمكنك استخدام هذا العنوان وكلمة المرور لتسجيل الدخول.</small></div>
+<button class="logout" id="logout" type="button">تسجيل الخروج</button>
+</div>
+</section>
+<aside class="visual"><div><span class="pill">● خصوصيتك أولويتنا</span><h2>مساحة خاصة،<br>بهوية تخصك.</h2><p>أنشئ معرّف Dragon خاصاً بك، وادخل إلى حسابك دون ربطه بحساب Google.</p></div><div class="card"><b>حساب Dragon</b><div class="line"></div><div class="line short"></div><div class="features"><div><strong>خاص</strong><small>هوية مستقلة</small></div><div><strong>آمن</strong><small>كلمات مرور محمية</small></div></div></div><div class="copy">© 2026 Dragon</div></aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);let mode="login",busy=false;
+function show(t,ok=false){$("msg").textContent=t;$("msg").className="msg show "+(ok?"success":"error")}
+function setMode(m){mode=m;let s=m==="signup";$("loginTab").classList.toggle("active",!s);$("signupTab").classList.toggle("active",s);$("heading").textContent=s?"إنشاء حساب Dragon":"مرحباً بعودتك";$("desc").textContent=s?"اختر اسم حسابك وأنشئ كلمة مرور قوية.":"أدخل عنوان Dragon وكلمة المرور للمتابعة."; $("usernameField").hidden=!s;$("emailField").hidden=s;$("confirmField").hidden=!s;$("submit").textContent=s?"إنشاء الحساب":"دخول إلى حسابي";$("switchText").innerHTML=s?'لديك حساب؟ <button id="switch" type="button">سجّل الدخول</button>':'ليس لديك حساب؟ <button id="switch" type="button">أنشئ حساباً جديداً</button>';$("switch").onclick=()=>setMode(s?"login":"signup");$("msg").className="msg";$("password").autocomplete=s?"new-password":"current-password"}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");$("switch").onclick=()=>setMode("signup");
+$("username").addEventListener("input",()=>{$("generated").textContent=($("username").value.trim().toLowerCase()||"username")+"@protection.hedgehog"});
+$("eye").onclick=()=>{let p=$("password");p.type=p.type==="password"?"text":"password";$("eye").textContent=p.type==="password"?"إظهار":"إخفاء"};
+async function api(url,data){let r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(data)});let d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||"حدث خطأ. حاول مرة أخرى.");return d}
+$("form").onsubmit=async e=>{e.preventDefault();if(busy)return;let pw=$("password").value;try{busy=true;$("submit").disabled=true;if(mode==="signup"){let username=$("username").value.trim().toLowerCase();if(!/^[a-zA-Z0-9_]{3,24}$/.test(username))throw Error("اسم الحساب يجب أن يكون من 3 إلى 24 حرفاً إنجليزياً أو رقماً أو _ .");if(pw.length<10||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))throw Error("كلمة المرور يجب أن تكون 10 أحرف على الأقل وتحتوي حرفاً ورقماً.");if(pw!==$("confirm").value)throw Error("كلمتا المرور غير متطابقتين.");await api("/api/signup",{username,password:pw})}else{let login_email=$("loginEmail").value.trim().toLowerCase();await api("/api/login",{login_email,password:pw})}await loadMe()}catch(err){show(err.message)}finally{busy=false;$("submit").disabled=false}};
+async function loadMe(){let r=await fetch("/api/me",{credentials:"same-origin"});let d=await r.json();if(d.logged_in){$("authView").style.display="none";$("dashboard").style.display="block";$("dashName").textContent=d.user.username;$("dashEmail").textContent=d.user.login_email}else{$("authView").style.display="block";$("dashboard").style.display="none"}}
+$("logout").onclick=async()=>{await fetch("/api/logout",{method:"POST",credentials:"same-origin"});$("password").value="";setMode("login");await loadMe()};
+loadMe().catch(()=>show("تعذر الاتصال بالخادم."));
+</script></body></html>
